@@ -1,0 +1,40 @@
+---
+import "../style.css";
+import Header from "../components/Header.astro";
+import HeroRelocation from "../components/HeroRelocation.astro";
+import Cta from "../components/Cta.astro";
+import Footer from "../components/Footer.astro";
+import Faq from "../components/Faq.astro";
+import ServiceCarousel from "../components/ServiceCarousel.astro";
+import { services } from "../data/services.js";
+---
+
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Georama:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Lodge - Relocation Services</title>
+  </head>
+  <body>
+    <Header />
+    <HeroRelocation />
+
+    <section class="px-12r py-6r bg-secondary-000">
+      <ServiceCarousel items={services} widgetId="services" />
+    </section>
+
+    <Faq />
+    <section
+      class="bg-primary-800 px-12r py-6r flex flex-col items-center justify-center"
+    >
+      <h3 class="font-signature font-100 text-essential-050 text-6r m-0">
+        All you need is Lodge
+      </h3>
+      <div class="mt-2r"><Cta /></div>
+    </section>
+    <Footer />
+  </body>
+</html>

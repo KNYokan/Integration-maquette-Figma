@@ -1,0 +1,30 @@
+---
+export interface Props {
+  question: string;
+  open?: boolean;
+}
+const { question, open = false } = Astro.props;
+---
+
+<details
+  class="group w-full border-1 border-primary-100 rounded-12 bg-secondary-000"
+  {...open ? { open: true } : {}}
+>
+  <summary
+    class="details-reset w-full flex items-center justify-between gap-1_5r cursor-pointer select-none py-10 px-20 m-0"
+  >
+    <span
+      class="font-title text-primary-900 text-1r font-400 mx-1r flex-1 min-w-0"
+    >
+      {question}
+    </span>
+
+    <span
+      class="faq-plus faq-plus-lg inline-flex items-center justify-center w-1_5r h-1_5r rounded-25 shrink-0 mr-1r"
+      aria-hidden="true"></span>
+  </summary>
+
+  <div class="font-text px-20 mx-1r pr-2_5r py-10 text-essential-300 text-1r">
+    <slot />
+  </div>
+</details>

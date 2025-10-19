@@ -1,0 +1,108 @@
+---
+import "../style.css";
+import Credits from "./Credits.astro";
+---
+
+<footer class="bg-secondary-000">
+  <div class="px-12r py-4r grid grid-cols-3 gap-3r">
+    <div class="maxw-48r">
+      <h4
+        class="font-title text-secondary-600 tracking-01 uppercase font-600 mb-1r"
+      >
+        INSCRIVEZ-VOUS À LA NEWSLETTER
+      </h4>
+      <p class="text-1_2r text-essential-300 mb-1_5r">
+        Des conseils concrets pour s’installer, s’intégrer et mieux comprendre
+        la Suisse.
+      </p>
+
+      <div
+        class="group-field flex w-full border-1 border-primary-100 rounded-m p-03r gap-0 bg-secondary-000"
+      >
+        <input
+          type="text"
+          placeholder="Email"
+          class="flex-1 py-10 px-10 border-0 rounded-m bg-secondary-000 text-primary-800 appearance-none"
+        />
+        <button
+          type="button"
+          class="rounded-m flex-end bg-secondary-100 text-primary-800 py-10 px-20 border-0 font-400 cursor-pointer"
+        >
+          S’abonner
+        </button>
+      </div>
+
+      <div class="mt-2r">
+        <img
+          src="src/assets/icons/linkedin-icon.jpg"
+          alt="LinkedIn"
+          class="w-3r h-3r"
+        />
+      </div>
+    </div>
+
+    <div>
+      <h4
+        class="font-title text-secondary-600 tracking-01 uppercase font-600 mb-1r"
+      >
+        Infos légales
+      </h4>
+      <ul class="list-none m-0">
+        <li class="mb-1r">
+          <a
+            href="#"
+            class="no-underline text-essential-300 hover-underline-sec100"
+            >Mentions légales</a
+          >
+        </li>
+        <li class="mb-1r">
+          <a
+            href="#"
+            class="no-underline text-essential-300 hover-underline-sec100"
+            >CGU</a
+          >
+        </li>
+        <li>
+          <a
+            href="#"
+            class="no-underline text-essential-300 hover-underline-sec100"
+            >Politique de confidentialité</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h4
+        class="font-title text-secondary-600 tracking-01 uppercase font-600 mb-1r"
+      >
+        Menu
+      </h4>
+      <ul class="list-none m-0">
+        <li class="mb-1r">
+          <a
+            href="#"
+            class="no-underline text-essential-300 hover-underline-sec100"
+            >Accueil</a
+          >
+        </li>
+        <li class="mb-1r">
+          <a
+            href="#"
+            class="no-underline text-essential-300 hover-underline-sec100"
+            >Services de relocation</a
+          >
+        </li>
+        <li>
+          <a
+            href="#"
+            class="no-underline text-essential-300 hover-underline-sec100"
+            >Contact</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <Credits />
+</footer>

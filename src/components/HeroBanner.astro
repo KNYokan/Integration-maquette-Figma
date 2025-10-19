@@ -1,0 +1,47 @@
+---
+import Cta from "./Cta.astro";
+---
+
+<section
+  class="relative flex items-center justify-between gap-1_5r py-4r px-12r bg-secondary-000"
+>
+  <div class="absolute top-15r right-0 bottom-0 left-4r overflow-hidden z-0">
+    <img
+      src="src/assets/Pattern.png"
+      alt="Motif de fond"
+      class="w-30r object-cover z-0"
+    />
+  </div>
+
+  <div class="z-1 maxw-48r">
+    <span
+      class="font-accent text-2r font-700 leading-12 text-secondary-100 mb-1_5r block"
+    >
+      Agence de relocation en suisse
+    </span>
+
+    <h1
+      class="text-3_5r font-title font-700 leading-12 text-primary-900 mb-1_25r maxw-64r"
+    >
+      Confiez chaque étape de votre relocation à un partenaire de confiance
+    </h1>
+
+    <p class="text-1_8r text-primary-800 maxw-48r mb-1r">
+      Depuis 1994, Lodge Relocation <strong
+        >simplifie la mobilité internationale des entreprises</strong
+      > en Suisse, de leurs collaborateurs et de leurs familles, avec un accompagnement
+      personnalisé.
+    </p>
+
+    <Cta />
+    <p class="mt-1r">Notre équipe vous répond sous 24h</p>
+  </div>
+
+  <div class="flex justify-end z-1">
+    <img
+      src="src/assets/switzerland-flag-on-mountain.jpg"
+      alt="Drapeau suisse devant des montagnes"
+      class="w-25r h-auto rounded-1r object-cover m-0"
+    />
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import Cta from "./Cta.astro";
+import "../style.css";
+---
+
+<header
+  class="flex justify-between py-1r bg-secondary-000 border-b-sec100 font-accent"
+>
+  <a href="/" class="ml-12r block" aria-label="Aller à l’accueil">
+    <img
+      src="src/assets/logo/logo-Lodge.svg"
+      alt="Lodge Relocation — Accueil"
+    />
+  </a>
+
+  <nav class="flex items-center gap-1_5r tracking-01 mr-12r">
+    <a
+      href="/relocation"
+      class="no-underline text-primary-800 text-14 font-500 hover-underline-sec100"
+    >
+      SERVICE DE RELOCATION
+    </a>
+    <Cta />
+  </nav>
+</header>

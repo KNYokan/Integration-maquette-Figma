@@ -1,0 +1,15 @@
+---
+export interface Props {
+  icon: string;
+  alt?: string;
+  title: string;
+  text: string;
+}
+const { icon, alt = "", title, text } = Astro.props;
+---
+
+<div class="flex flex-col gap-05r">
+  <img src={icon} alt={alt} class="w-1_5r h-1_5r shrink-0" />
+  <h3 class="font-title text-essential-050 font-700 text-1_2r">{title}</h3>
+  <p class="text-essential-200 text-1r">{text}</p>
+</div>

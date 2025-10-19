@@ -1,0 +1,63 @@
+---
+import FeatureItem from "./FeatureItem.astro";
+import "../style.css";
+---
+
+<section class="bg-primary-800 px-12r py-4r">
+  <div class="flex justify-between items-start gap-3r">
+    <div class="maxw-64r">
+      <h3
+        class="font-title text-essential-050 font-200 text-1_5r leading-12 mb-1_5r"
+      >
+        <b>30 ans d’expertise,</b> au service de la mobilité internationale en Suisse
+      </h3>
+
+      <div class="grid grid-cols-3 gap-3r mt-2r">
+        <FeatureItem
+          icon="/src/assets/icons/calendar-icon.svg"
+          alt="Calendrier"
+          title="Fondée en 1994"
+          text="L’un des premiers acteurs de la Relocation en Suisse"
+        />
+        <FeatureItem
+          icon="/src/assets/icons/heart-icon.svg"
+          alt="Cœur"
+          title="Top 3"
+          text="Parmi les 3 agences de relocation les plus reconnues en Suisse"
+        />
+        <FeatureItem
+          icon="/src/assets/icons/compagny-icon.svg"
+          alt="Bâtiment"
+          title="70 sociétés internationales partenaires"
+          text="Plus de 1000 services réalisés en 2024"
+        />
+        <FeatureItem
+          icon="src/assets/icons/briefcase-icon.png"
+          alt="Briefcase"
+          title="30 collaborateurs"
+          text="Très expérimentés et bénéficiant d’un ancrage local très fort"
+        />
+        <FeatureItem
+          icon="/src/assets/icons/star-icon.svg"
+          alt="Étoile"
+          title="Service premium"
+          text="Lodge Relocation propose des prestations personnalisées de haute qualité, alliant réactivité et approche humaine."
+        />
+        <FeatureItem
+          icon="/src/assets/icons/user-check-icon.svg"
+          alt="User check"
+          title="Acteur engagé"
+          text="Membre des associations de relocation Suisse SARA et Européenne EURA, médaille d’argent Ecovadis"
+        />
+      </div>
+    </div>
+
+    <div class="shrink-0">
+      <img
+        src="src/assets/collaborateurs.svg"
+        alt="L'équipe Lodge Relocation"
+        class="w-15r h-auto rounded-1r object-cover"
+      />
+    </div>
+  </div>
+</section>

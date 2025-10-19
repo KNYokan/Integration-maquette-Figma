@@ -1,0 +1,107 @@
+---
+import ServiceList from "./ServiceList.astro";
+import ServiceBanner from "./ServiceBanner.astro";
+
+export interface Item {
+  id: string;
+  label: string;
+  iconSrc?: string;
+  banner: {
+    title: string;
+    blocks: { heading?: string; text?: string; bullets?: string[] }[];
+    cta?: { label: string; href?: string };
+  };
+}
+
+export interface Props {
+  items: Item[];
+  widgetId?: string;
+}
+
+const { items, widgetId } = Astro.props as Props;
+const firstId = items[0]?.id;
+const WID = widgetId ?? `svc-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div id={WID} class="flex items-start gap-1_5r maxw-64r mx-auto">
+  <ServiceList
+    items={items.map(({ id, label, iconSrc }) => ({ id, label, iconSrc }))}
+    activeId={firstId}
+    htmlId={`${WID}-list`}
+  />
+
+  <div id={`${WID}-panels`} class="flex-1 w-full">
+    {
+      items.map((it) => (
+        <div
+          data-panel={it.id}
+          style={`display:${it.id === firstId ? "block" : "none"}`}
+        >
+          <ServiceBanner
+            title={it.banner.title}
+            blocks={it.banner.blocks}
+            cta={it.banner.cta}
+          />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script is:inline data-root-id={WID}>
+  (function () {
+    const script = document.currentScript;
+    const ROOT_ID = script ? script.getAttribute("data-root-id") : null;
+    const root = ROOT_ID ? document.getElementById(ROOT_ID) : null;
+    if (!root) return;
+
+    const list = root.querySelector("[data-service-list]");
+    if (!list) return;
+
+    function setActive(id) {
+      const btns = list.querySelectorAll("[data-service-btn]");
+      btns.forEach((btn) => {
+        const isActive = btn.getAttribute("data-id") === id;
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+
+        btn.classList.remove(
+          "bg-primary-800",
+          "text-essential-050",
+          "border-0",
+          "bg-essential-050",
+          "text-primary-900",
+          "border-1",
+          "border-primary-100",
+          "border-secondary-050"
+        );
+
+        if (isActive) {
+          btn.classList.add("bg-primary-800", "text-essential-050", "border-0");
+        } else {
+          btn.classList.add(
+            "bg-essential-050",
+            "text-primary-900",
+            "border-1",
+            "border-secondary-050"
+          );
+        }
+      });
+
+      const panels = root.querySelectorAll("[data-panel]");
+      panels.forEach((p) => {
+        p.style.display =
+          p.getAttribute("data-panel") === id ? "block" : "none";
+      });
+    }
+
+    list.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest("[data-service-btn]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-id");
+      if (!id) return;
+      setActive(id);
+    });
+  })();
+</script>

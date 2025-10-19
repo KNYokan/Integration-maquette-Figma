@@ -1,0 +1,65 @@
+---
+export interface Block {
+  heading?: string;
+  text?: string;
+  bullets?: string[];
+}
+
+export interface Props {
+  title: string;
+  blocks?: Block[];
+  cta?: { label: string; href?: string };
+}
+import "../style.css";
+
+const { title, blocks = [], cta } = Astro.props as Props;
+---
+
+<section
+  class="bg-primary-800 text-essential-050 w-40r rounded-12 bg-pattern minh-16r"
+>
+  <div class="px-1r ml-3r w-35r py-2r">
+    <h2 class="font-title text-2r text-primary-050 font-700 leading-12 mb-1_5r">
+      {title}
+    </h2>
+
+    {
+      blocks.map((b) => (
+        <div class="mb-2r">
+          {b.heading && (
+            <h3 class="font-title text-primary-050 text-1_4r font-700 mb-1r">
+              {b.heading}
+            </h3>
+          )}
+
+          {b.text && (
+            <p class="ml-1r font-text text-14 text-essential-050 mb-1r">
+              {b.text}
+            </p>
+          )}
+
+          {b.bullets && b.bullets.length > 0 && (
+            <ul class="ml-1r list-none pl-1r">
+              {b.bullets.map((li) => (
+                <li class="ml-1r text-essential-050 text-14 mb-1r">
+                  •<span class="ml-05r">{li}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))
+    }
+
+    {
+      cta && (
+        <a
+          href={cta.href ?? "#"}
+          class="inline-block mt-2r bg-secondary-100 text-primary-800 py-10 px-20 border-0 tracking-012 rounded-1r text-14 font-600 font-accent cursor-pointer hover-bg-secondary-600 hover-text-primary-050 no-underline transition-colors-500"
+        >
+          {cta.label}
+        </a>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,54 @@
+---
+export interface ItemRef {
+  id: string;
+  label: string;
+  iconSrc?: string;
+}
+
+export interface Props {
+  items: ItemRef[];
+  activeId?: string;
+  htmlId?: string;
+}
+
+const { items, activeId, htmlId = "services-list" } = Astro.props as Props;
+---
+
+<aside data-service-list id={htmlId} class="w-20r sticky top-2r shrink-0">
+  <p
+    class="text-secondary-600 uppercase tracking-012 text-14 font-600 mb-1_5r font-accent"
+  >
+    Nos services
+  </p>
+
+  <ul class="list-none flex flex-col gap-1r">
+    {
+      items.map((it) => {
+        const base =
+          "w-full flex items-center gap-1r p-1r rounded-25 cursor-pointer transition-colors-500";
+        const inactive =
+          "bg-essential-050 text-primary-900 border-1 border-secondary-050";
+        const active = "bg-primary-800 text-essential-050 border-0";
+        const isActive = it.id === activeId;
+        const classes = `${base} ${isActive ? active : inactive}`;
+
+        return (
+          <li>
+            <button
+              type="button"
+              data-service-btn
+              data-id={it.id}
+              aria-selected={isActive ? "true" : "false"}
+              class={classes}
+            >
+              {it.iconSrc && (
+                <img src={it.iconSrc} alt="" class="w-1_5r h-1_5r" />
+              )}
+              <span class="font-600 text-14">{it.label}</span>
+            </button>
+          </li>
+        );
+      })
+    }
+  </ul>
+</aside>

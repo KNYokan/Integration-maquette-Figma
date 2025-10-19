@@ -1,0 +1,85 @@
+---
+import Cta from "./Cta.astro";
+import "../style.css";
+---
+
+<section class="relative bg-secondary-000 px-12r py-4r">
+  <!-- Fond motif -->
+  <div class="absolute top-15r right-0 bottom-0 left-4r overflow-hidden z-0">
+    <img
+      src="src/assets/Pattern.png"
+      alt="Motif de fond"
+      class="w-30r object-cover z-0"
+    />
+  </div>
+
+  <!-- Grille 2/3 - 1/3 -->
+  <div class="relative z-1 grid grid-cols-3 gap-3r items-start">
+    <!-- Colonne gauche (span 2) -->
+    <div class="maxw-64r" style="grid-column: 1 / span 2;">
+      <h1
+        class="text-3_5r font-title font-300 leading-12 text-primary-900 mb-1_25r maxw-64r"
+      >
+        <strong>Services de relocation</strong> en Suisse sur mesure
+      </h1>
+
+      <p class="text-1_2r text-essential-300 font-100 maxw-48r mb-4r">
+        Depuis 1994, nous vous accompagnons partout en Suisse grâce à une
+        présence nationale, alliant expertise locale et étroite collaboration
+        avec les partenaires locaux.
+        <br /><br />Parce que chaque situation est unique, nous vous proposons
+        une gamme de services de relocation sur mesure. Nous construisons avec
+        vous un programme personnalisé, conçu pour répondre précisément à vos
+        besoins spécifiques et garantir une installation en toute sérénité.
+      </p>
+
+      <Cta />
+    </div>
+
+    <aside>
+      <div class="mt-2r">
+        <p class="text-1_2r text-essential-300 maxw-48r">
+          Nous prenons en charge la coordination complète du projet afin de :
+        </p>
+
+        <ul class="list-none mt-2r flex flex-col gap-3r">
+          <li class="flex items-start gap-1_5r">
+            <img
+              src="src/assets/icons/check-icon.svg"
+              alt="check icon"
+              class="w-1_5r mt-2r h-1_5r shrink-0"
+              aria-hidden="true"
+            />
+            <p class="text-primary-900 w-20r text-1_5r">
+              vous <strong>libérer de toute contrainte</strong> logistique,
+            </p>
+          </li>
+
+          <li class="flex items-start gap-1_5r">
+            <img
+              src="src/assets/icons/check-icon.svg"
+              alt="check icon"
+              class="w-1_5r mt-2r h-1_5r shrink-0"
+              aria-hidden="true"
+            />
+            <p class="text-primary-900 w-20r text-1_5r">
+              vous <strong>assurer une installation rapide</strong>,
+            </p>
+          </li>
+
+          <li class="flex items-start gap-1_5r">
+            <img
+              src="src/assets/icons/check-icon.svg"
+              alt="check icon"
+              class="w-1_5r mt-2r h-1_5r shrink-0"
+              aria-hidden="true"
+            />
+            <p class="text-primary-900 w-20r text-1_5r">
+              et une <strong>intégration sereine</strong>.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
